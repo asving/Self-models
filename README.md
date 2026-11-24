@@ -1,31 +1,17 @@
-# self-models
+# Self-models
 
-A research program on **self-models in neural networks**, built on the
-computational-mechanics / mixed-state-presentation tradition: the "self" a
-predictive agent learns is characterized functionally, by how perturbations to
-its internal coordinates renormalize — corrected by the world's evidence,
-ratified into its own record, or restored by training — rather than by what
-those coordinates encode.
+A theory of what an agent treats as itself, stated from the agent's side only: its internal
+states, its actions and its perceptions.
 
-**Start here:**
+The claim: the loop *intention → action → reflection* is Bayesian conditioning on one's own action
+and on its perceived consequence, and the self is the part of the world on which that conditioning
+can move anything. It is graded, it has depth, and it is learnt within an episode.
 
-- `proposal.pdf` / `proposal.tex` — the current draft: the coupled-HMM
-  formalism, post-training as a Doob tilt, the perturbation response field
-  κ(v) with its two courts (identity and world), and a fully *measured*
-  perturbation battery on a worked example (four figures + summary table).
-- `binary_family/MASTER.md` — the canonical theory document: the two-courts
-  construction, the master identity, renormalization time and its sign, the
-  exactly solvable binary family, the shape zoo, open problems.
-- `proposal_figs/` — self-contained generating scripts for every figure
-  (exact Bayes filters and autograd; CPU-only, minutes to reproduce).
-- `07_rho_record/` — the first network experiment (a small transformer
-  trained on corrupted-record streams reaches the exact Bayes observer floor
-  to 4e-5 nats; preregistered design and results docs inside).
-- `METADATA.md` — the full map, including the earlier experimental arcs in
-  the numbered folders (each with its own `metadata.md`).
+- `THEORY.md` — the definitions and the facts, with their status. Start here.
+- `EXAMPLE.md` — a worked example: a driver who does not know whether the wheel is connected, or
+  which way they are going.
+- `car.py` — the exact model behind every number in the example (`car_output.txt` is its output).
+- `archive/` — all work before 2026-11-24, moved unchanged: the earlier proposal, the numbered
+  experiment folders and the notes. Paths inside it are as they were, one level down.
 
-Training checkpoints, logs, and large eval sets are not tracked (see
-`.gitignore`); every experiment is reproducible from the scripts and the
-parameters recorded in its design doc. The earlier design/grant documents
-that previously lived at this repository's root are preserved in the git
-history.
+Status, 2026-11-24: theory and one exact toy model. No network has been trained on this setting.

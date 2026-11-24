@@ -1,0 +1,35 @@
+one turn of the wheel: P(heading goes left | turned left) = 0.910 if connected, 0.100 if not  -> likelihood ratio 9.1
+holding straight:      P(heading stays straight | held)   = 0.980 if connected, 0.800 if not  -> likelihood ratio 1.22
+[exact, T=3] mixture law: max err 2.2e-16;  self-sampling vs aim-first trajectory law: max err 1.4e-17;  total prob 1.000000
+[simulation, T=4, n=120000] P(theta, G | first 2 steps), all episodes: vs tau⊗gamma on 17 histories with >=1500 samples: max abs diff 0.0121 (one-sigma ~ 0.0129); largest excess of P(mine) over tau: +0.0071
+[simulation, T=4, n=120000] P(theta, G | first 2 steps), only episodes that reach their aim: vs tau⊗gamma on 10 histories with >=400 samples: max abs diff 0.2582 (one-sigma ~ 0.0250); largest excess of P(mine) over tau: +0.0111
+[depth] tau=1.0: C1(heading left)=0.1800  C1(lane)=0.0000  C2(lane)=0.5400
+[depth] tau=0.5: C1(heading left)=0.0450  C1(lane)=0.0000  C2(lane)=0.1350
+[depth] tau=0.0: C1(heading left)=0.0000  C1(lane)=0.0000  C2(lane)=0.0000
+[actor, T=8] P(reach lane 0 | aim left, wheel connected and known) = 0.858;  under pi0: 0.205
+  truth: wheel connected, aim left   (seed 3)
+   t  lane head | tau(mine) gam(left) | predicted P(L,-,R)   | does | then heading
+   0   2   straight|  0.500     0.500   | 0.33 0.33 0.33       |  L   | left
+   1   2   left    |  0.901     0.596   | 0.31 0.32 0.37       |  R   | right
+   2   1   right   |  0.988     0.386   | 0.31 0.31 0.38       |  L   | left
+   3   2   left    |  0.999     0.699   | 0.34 0.30 0.36       |  L   | left
+   4   1   left    |  0.999     0.990   | 0.39 0.39 0.23       |  -   | straight
+   5   0   straight|  1.000     0.991   | 0.40 0.40 0.20       |  L   | left
+   6   0   left    |  1.000     0.993   | 0.48 0.48 0.05       |  L   | left
+   7   0   left    |  1.000     0.995   | 0.33 0.33 0.33       |  R   | left
+   8   0   left    |  1.000     0.995   | end; aim reached
+  truth: wheel NOT connected, aim left   (seed 3)
+   t  lane head | tau(mine) gam(left) | predicted P(L,-,R)   | does | then heading
+   0   2   straight|  0.500     0.500   | 0.33 0.33 0.33       |  L   | straight
+   1   2   straight|  0.091     0.596   | 0.34 0.33 0.33       |  R   | straight
+   2   2   straight|  0.010     0.577   | 0.33 0.33 0.33       |  L   | straight
+   3   2   straight|  0.001     0.580   | 0.33 0.33 0.33       |  -   | straight
+   4   2   straight|  0.001     0.580   | 0.33 0.33 0.33       |  R   | straight
+   5   2   straight|  0.000     0.579   | 0.33 0.33 0.33       |  -   | straight
+   6   2   straight|  0.000     0.579   | 0.33 0.33 0.33       |  -   | straight
+   7   2   straight|  0.000     0.579   | 0.33 0.33 0.33       |  R   | right
+   8   2   right   |  0.002     0.579   | end; aim missed
+[ensemble, T=8, n=4000 per row, self-sampled actions, tau0 = 0.5]
+   wheel        | mean final tau | share with max(gamma) > .9 | median max(gamma) | P(end in the lane of the likelier aim) | base rate under pi0
+   connected    |     0.988      |          0.85              |      0.988        |              0.836                     |  0.205
+   not connected|     0.013      |          0.02              |      0.604        |              0.254                     |  0.264
