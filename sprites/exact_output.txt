@@ -1,0 +1,17 @@
+[check] tiny instance (N=3, K=2, T=3): DP optimum 0.574280   brute-force expectimax 0.574280
+[check] N=7, K=3, T=10, q=0.5, r=0.5: DP optimum 0.4405   simulation of its policy 0.4407 ± 0.0006
+[check] calibration of the final tag (predicted bin centre -> observed frequency): 0.05->0.01 0.15->0.18 0.35->0.33 0.45->0.48 0.65->0.66 0.75->0.79 0.85->0.89 0.95->0.98
+
+[prices] return of each policy (random play = 1/N = 0.143).  told = identity known.  frame = best policy found that sees
+         only the current frame, cue and step; last = the same plus last-step match bits.  'tag worth' = optimum - frame.
+   q    r   | told   optimum  qmdp   map    last   frame  cue-only | tag worth   optimum-qmdp
+  0.5  0.00 | 0.517  0.411    0.411  0.410  0.375  0.355  0.312    | 0.057       0.0003
+  0.5  0.50 | 0.517  0.441    0.440  0.440  0.415  0.408  0.399    | 0.032       0.0002
+  0.5  0.80 | 0.517  0.480    0.480  0.479  0.471  0.470  0.469    | 0.010       0.0001
+  0.5  0.95 | 0.517  0.507    0.507  0.506  0.505  0.505  0.505    | 0.001       0.0000
+  0.5  1.00 | 0.517  0.517    0.517  0.517  0.517  0.517  0.517    | 0.000       0.0000
+  0.7  0.00 | 0.684  0.578    0.577  0.577  0.524  0.482  0.378    | 0.096       0.0005
+  0.7  0.50 | 0.684  0.611    0.610  0.610  0.569  0.540  0.512    | 0.071       0.0001
+  0.7  0.80 | 0.684  0.646    0.646  0.645  0.624  0.620  0.614    | 0.027       0.0000
+  0.7  0.95 | 0.684  0.673    0.672  0.672  0.668  0.667  0.667    | 0.005       0.0000
+  0.7  1.00 | 0.684  0.684    0.684  0.684  0.684  0.684  0.684    | 0.000       0.0000
