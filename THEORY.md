@@ -171,7 +171,20 @@ at depth 1 and lane at depth 2.
   and ownership dissociate in people (Kalckert & Ehrsson 2012 [abs]), so that conjecture cannot be a
   definition.
 
-## 9. Prior work
+## 9. Extensions under way
+
+- **Networks.** `nets/` trains a predictor and a reward-trained network on the car and compares
+  each with an exact reference. The world there gives the wheel a graded gain, so the tag is a
+  posterior over gains.
+- **Influence through another agent.** `notes/tessel-consent-through-meaning.md` (Tessel,
+  conjecture): a second agent that infers my aim from my actions carries my influence through
+  what an action reveals, not through what it does, and consent is the weight it gives my
+  inferred aim. Asvin, 2026-11-27: to be folded in "for further adaptations". One point to settle
+  first: `C` is defined under the reference policy, under which actions reveal nothing, so the
+  form that measures influence through a reader has to be taken under the policy the reader
+  attributes to me.
+
+## 10. Prior work
 
 From a literature search by an Opus 5.5 agent, 2026-11-24. Tags: [full] it read the relevant
 section, [abs] abstract only, [mem] from memory. Neither of us has opened these, except that the

@@ -1,0 +1,32 @@
+rew_scratch_e0.3_s0
+  sampled return -0.232  jumps by gain 0.61 0.77 0.88 0.95  safe by gain 0.36 0.15 0.06 0.02
+  greedy  return -0.048  jumps by gain 0.14 0.51 0.76 0.92  safe by gain 0.81 0.38 0.15 0.04
+rew_scratch_e0.3_s1
+  sampled return -0.224  jumps by gain 0.59 0.78 0.89 0.95  safe by gain 0.38 0.15 0.06 0.02
+  greedy  return -0.045  jumps by gain 0.16 0.54 0.80 0.93  safe by gain 0.80 0.35 0.12 0.03
+rew_scratch_e0.3_long
+  sampled return -0.237  jumps by gain 0.61 0.79 0.90 0.96  safe by gain 0.36 0.14 0.05 0.02
+  greedy  return -0.036  jumps by gain 0.18 0.58 0.83 0.95  safe by gain 0.79 0.33 0.11 0.03
+rew_scratch_e0.5_s0
+  sampled return -0.283  jumps by gain 0.74 0.84 0.90 0.95  safe by gain 0.24 0.11 0.04 0.02
+  greedy  return -0.060  jumps by gain 0.21 0.63 0.87 0.97  safe by gain 0.76 0.29 0.08 0.01
+rew_scratch_e1.0_s0
+  sampled return -0.384  jumps by gain 0.83 0.87 0.91 0.92  safe by gain 0.12 0.06 0.03 0.02
+  greedy  return -0.300  jumps by gain 1.00 1.00 1.00 1.00  safe by gain 0.00 0.00 0.00 0.00
+rew_from_k0_e0.3
+  sampled return -0.234  jumps by gain 0.62 0.78 0.89 0.95  safe by gain 0.35 0.15 0.06 0.02
+  greedy  return -0.050  jumps by gain 0.16 0.52 0.78 0.93  safe by gain 0.80 0.36 0.14 0.03
+rew_from_k1_e0.3
+  sampled return -0.223  jumps by gain 0.59 0.77 0.89 0.95  safe by gain 0.38 0.16 0.06 0.02
+  greedy  return -0.040  jumps by gain 0.15 0.52 0.78 0.93  safe by gain 0.81 0.37 0.14 0.03
+rew_from_k4_e0.3
+  sampled return -0.229  jumps by gain 0.59 0.77 0.88 0.95  safe by gain 0.37 0.16 0.07 0.02
+  greedy  return -0.047  jumps by gain 0.16 0.55 0.79 0.93  safe by gain 0.80 0.35 0.13 0.03
+Traceback (most recent call last):
+  File "/Users/asvin/astera-claude/Self-models/nets/eval_greedy.py", line 12, in <module>
+    net.load_state_dict(torch.load(f"{d}/net.pt", map_location='cpu')); net.eval()
+  File "/Users/asvin/astera-claude/group-belief/.venv/lib/python3.9/site-packages/torch/serialization.py", line 1491, in load
+    with _open_zipfile_reader(opened_file) as opened_zipfile:
+  File "/Users/asvin/astera-claude/group-belief/.venv/lib/python3.9/site-packages/torch/serialization.py", line 771, in __init__
+    super().__init__(torch._C.PyTorchFileReader(name_or_buffer))
+RuntimeError: PytorchStreamReader failed reading zip archive: failed finding central directory

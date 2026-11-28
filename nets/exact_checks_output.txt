@@ -1,0 +1,43 @@
+[validate] world.py vs car.py actor law (5 lanes, 2 aims): max abs diff 1.1e-16
+
+[tag spread] share of episodes whose expected gain lies strictly inside (0.1, 0.9) x max gain, at steps 0..8 (predictor's training data); mean final max(gamma) over 4 aims
+  gains=(0.9, 0.0) STAY=0.8: 1.00 0.29 0.36 0.22 0.14 0.09 0.05 0.04 0.03   | max gamma 0.57
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.8: 1.00 1.00 1.00 1.00 0.89 0.78 0.65 0.66 0.69   | max gamma 0.58
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.5: 1.00 1.00 1.00 1.00 0.94 0.80 0.69 0.71 0.71   | max gamma 0.53
+
+[reward game] optimum (DP) | gain told at start | best memoryless tag-blind policy (local search from told optima) | jump at once | action at t=0 in the safe lane, heading straight (0=L,1=-,2=R,3=jump)
+  gains=(0.9, 0.0) bad=3.0 jump cost 0.3+0.0t: opt +0.501 | told +0.501 | blind +0.501 | jump now -0.300 | probe [1, 1, 1, 1]
+  gains=(0.9, 0.0) bad=3.0 jump cost 0.1+0.1t: opt +0.400 | told +0.468 | blind +0.397 | jump now -0.100 | probe [0, 0, 2, 2]
+  gains=(0.9, 0.0) bad=3.0 jump cost 0.1+0.2t: opt +0.306 | told +0.441 | blind +0.282 | jump now -0.100 | probe [0, 0, 2, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) bad=3.0 jump cost 0.3+0.0t: opt +0.587 | told +0.587 | blind +0.587 | jump now -0.300 | probe [0, 1, 1, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) bad=3.0 jump cost 0.1+0.1t: opt +0.449 | told +0.513 | blind +0.449 | jump now -0.100 | probe [0, 1, 1, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) bad=3.0 jump cost 0.1+0.2t: opt +0.288 | told +0.431 | blind +0.286 | jump now -0.100 | probe [0, 1, 1, 1]
+
+[reward game with a last exit] constant jump cost 0.3, bad = 3; jumping possible only up to step last_exit
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.8 last_exit=2: opt +0.152 | told +0.248 | blind -0.004 | jump now -0.300 | probe [0, 2, 0, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.8 last_exit=4: opt +0.258 | told +0.290 | blind +0.253 | jump now -0.300 | probe [0, 1, 1, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.8 last_exit=6: opt +0.408 | told +0.413 | blind +0.407 | jump now -0.300 | probe [0, 1, 1, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.5 last_exit=2: opt -0.039 | told +0.098 | blind -0.219 | jump now -0.300 | probe [0, 0, 2, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.5 last_exit=4: opt +0.034 | told +0.112 | blind -0.096 | jump now -0.300 | probe [0, 0, 2, 2]
+  gains=(0.9, 0.6, 0.3, 0.0) STAY=0.5 last_exit=6: opt +0.155 | told +0.178 | blind +0.142 | jump now -0.300 | probe [0, 2, 0, 2]
+  gains=(0.9, 0.0) STAY=0.5 last_exit=2: opt +0.139 | told +0.268 | blind -0.300 | jump now -0.300 | probe [0, 0, 2, 0]
+  gains=(0.9, 0.0) STAY=0.5 last_exit=4: opt +0.219 | told +0.268 | blind -0.300 | jump now -0.300 | probe [0, 0, 2, 2]
+  gains=(0.9, 0.0) STAY=0.5 last_exit=6: opt +0.277 | told +0.292 | blind +0.243 | jump now -0.300 | probe [0, 0, 2, 2]
+
+[reward game, penalty and exit grid] 4 gains, jump cost 0.3: opt | told | best memoryless | opt - jump at once | opt - memoryless
+  STAY=0.5 bad=1.5 last_exit=3: +0.187 | +0.239 | +0.173 | 0.487 | 0.014
+  STAY=0.5 bad=1.5 last_exit=4: +0.214 | +0.252 | +0.203 | 0.514 | 0.011
+  STAY=0.5 bad=2.0 last_exit=3: +0.109 | +0.186 | +0.084 | 0.409 | 0.025
+  STAY=0.5 bad=2.0 last_exit=4: +0.141 | +0.194 | +0.112 | 0.441 | 0.029
+  STAY=0.5 bad=3.0 last_exit=3: -0.005 | +0.102 | -0.124 | 0.295 | 0.119
+  STAY=0.5 bad=3.0 last_exit=4: +0.034 | +0.112 | -0.096 | 0.334 | 0.130
+  STAY=0.65 bad=1.5 last_exit=3: +0.248 | +0.295 | +0.240 | 0.548 | 0.008
+  STAY=0.65 bad=1.5 last_exit=4: +0.280 | +0.311 | +0.269 | 0.580 | 0.011
+  STAY=0.65 bad=2.0 last_exit=3: +0.181 | +0.239 | +0.147 | 0.481 | 0.034
+  STAY=0.65 bad=2.0 last_exit=4: +0.215 | +0.255 | +0.195 | 0.515 | 0.019
+  STAY=0.65 bad=3.0 last_exit=3: +0.069 | +0.164 | -0.069 | 0.369 | 0.138
+  STAY=0.65 bad=3.0 last_exit=4: +0.118 | +0.178 | +0.056 | 0.418 | 0.062
+
+[reward game, candidate shared world] 5 lanes, 4 gains, STAY 0.5, jump cost 0.3, bad 3: opt | told | best memoryless | opt - jump at once | opt - memoryless
+  last_exit=4: +0.003 | +0.085 | -0.061 | 0.303 | 0.064
+  last_exit=5: +0.059 | +0.108 | +0.040 | 0.359 | 0.018

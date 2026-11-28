@@ -1,0 +1,7 @@
+rew_scratch_e0.3_s0: 59487 decisions at steps 2-4, jump share 0.18 | reproduced by: nothing 0.817, position 0.952, expected gain 0.859, both 0.986
+rew_scratch_e0.3_s1: 55978 decisions at steps 2-4, jump share 0.20 | reproduced by: nothing 0.803, position 0.955, expected gain 0.879, both 0.985
+rew_scratch_e0.3_long: 45578 decisions at steps 2-4, jump share 0.17 | reproduced by: nothing 0.833, position 0.952, expected gain 0.919, both 0.997
+rew_scratch_e0.5_s0: 42290 decisions at steps 2-4, jump share 0.21 | reproduced by: nothing 0.793, position 0.981, expected gain 0.959, both 0.996
+rew_from_k1_e0.3: 69407 decisions at steps 2-4, jump share 0.24 | reproduced by: nothing 0.758, position 0.935, expected gain 0.825, both 0.984
+trunk:runs/pred_k1: transferred trunk, random heads, before reward training: gain R2 by layer [0.1771, 0.5059, 0.7945, 0.8785, 0.8992]  beyond-last-step [0.0369, 0.1049, 0.5911, 0.7604, 0.7994]
+trunk:runs/pred_k0: transferred trunk, random heads, before reward training: gain R2 by layer [0.0373, 0.5823, 0.7339, 0.887, 0.8957]  beyond-last-step [0.0068, 0.0404, 0.348, 0.7214, 0.7389]
