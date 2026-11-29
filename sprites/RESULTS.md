@@ -31,7 +31,9 @@ Raising `r` lowers the price from 0.096 to 0 at `q = 0.7`.
   value for a player who knows sprite `i` is theirs. This is the pairing of `THEORY.md` (belief
   × value), and here it is the exact read-out to compare a network against.
 - A policy with no tag at all does well: with no cue it reaches 0.482 against an optimum of 0.578
-  (`q = 0.7`), by pressing one way until some sprite sits on the goal and then holding.
+  (`q = 0.7`). It holds whenever any sprite is on the goal and otherwise presses left or right
+  depending on the frame (`checks_after_output.txt`, item 5). Seven searches from different
+  starts agree on this reference to 0.001 in four cells, including the three cheapest (item 4).
 - Checks: the dynamic programme equals brute-force expectimax on a tiny instance (0.574280 both)
   and a simulation of its own policy (0.4405 against 0.4407 ± 0.0006). Codex reviewed the code
   blind and confirmed the programme and the indexing.
@@ -39,15 +41,32 @@ Raising `r` lowers the price from 0.096 to 0 at `q = 0.7`.
 ## 3. Findings
 
 **F1. A trained policy uses the tag, causally.** Hold the current frame and cue fixed and exchange
-the past trajectories of two sprites. In the cases where the exact optimum then changes its press,
-the network changes to the new press in 80% of them with no cue (`q = 0.7`, 3 seeds, 20,000
-steps), and in 98 to 99% with a larger entropy bonus.
+the past trajectories of two sprites. Take the cases where the exact optimum then changes its
+press and the network had pressed correctly before the swap (92 to 99% of them). The network
+changes to the new press in 80% of these with no cue (`q = 0.7`, 3 seeds, 20,000 steps), and in
+98 to 99% with a larger entropy bonus.
 
-**F2. The time to learn to use the tag is inversely proportional to its price.** Let t50 be the
-first training step at which captured reaches 0.5. Over 31 runs the price ranges from 0.005 to
-0.113 and t50 from 4,000 to 75,000 steps, while price × t50 stays between 363 and 1,017 (median
-561). A log-log fit gives t50 = 872 · price^(−0.85). The rule holds across press reliabilities
-(0.5, 0.7, 0.9), cue reliabilities, two entropy bonuses and three ring sizes.
+**F2. The time to capture the tag's price is roughly inversely proportional to that price.** Let
+t50 be the first training step at which captured reaches 0.5. Over 31 runs the price ranges from
+0.005 to 0.113 and t50 from 4,000 to 75,000 steps, while price × t50 stays between 363 and 1,017
+(median 561). A log-log fit gives t50 = 872 · price^(−0.85), with a 95% bootstrap interval for
+the exponent of −0.94 to −0.76, so somewhat shallower than exactly inverse. The rule holds across
+press reliabilities (0.5, 0.7, 0.9), cue reliabilities, two entropy bonuses and three ring sizes.
+
+*Whole curves collapse, not only the crossing.* Plotted against price × step, captured from all
+runs falls on one curve: median 0.10 at 100 to 200, 0.49 at 400 to 500, 0.68 at 800 to 1,000,
+0.92 at 1,700 to 2,300, and the cheapest runs (price ≤ 0.011) follow it (`checks_after_output.txt`,
+item 2). The cycle-2 formula "optimum − 0.013 at 20,000 steps" is the same statement.
+
+*The slow part is about identity.* With identity visible (`r = 1`) the network reaches the told
+optimum by the first evaluation, at 2,000 steps, and in every other cell it reaches the frame-only
+level by 7,500 steps at the latest (item 1). What takes 500/price steps is the part of the return
+that needs the tag.
+
+*An open contradiction.* Captured is not a tag-specific measure, and the tag-specific one,
+swap-following, does not follow price: at equal price it is up to three times higher at lower `q`,
+and one cell captures 0.79 to 0.88 while following only 0.33 to 0.40 of swaps. So part of what is
+captured may come from behaviour that the swap test does not see. Unexplained.
 
 *It was tested by extrapolation.* The rule t50 ≈ 500/price was fitted to cycles 1 and 2, where
 prices were 0.027 and above. Cycle 3 then ran cells that had shown little or no use at 20,000
@@ -79,7 +98,11 @@ and the cue, probed linearly at each sprite's own token, has R² 0.54 / 0.35 / 0
 **F5. No reliable shared direction for "this one is me".** A probe fitted on two sprites' tokens
 and tested on the third gives R² from −0.96 to 0.55 across the 20 runs with `r` ≤ 0.5, against
 0.44 to 0.87 for a probe fitted on the sprite's own slot. Some runs share part of the code across
-slots; most do not. With learned absolute positions, the tag is mostly coded slot by slot.
+slots; most do not. This does not settle whether the tag is a field over objects. The probe's
+target is the posterior after the whole frame, which only the last sprite's token can compute, so
+fitting on the first two slots and testing on the third mixes two targets (codex's third
+finding). A fair test needs the posterior available at each token, or an architecture with
+slot-relative positions. Not done.
 
 **F6. The recipe matters.** Entropy bonus 0.05 captures 96% where 0.01 captures 85%, at the same
 t50. Removing the value loss lowers swap-following from 0.80 to 0.37 at `r = 0`; that comparison
@@ -114,8 +137,8 @@ no long car run was made]**
 
 - **One architecture, one optimiser, one batch size.** The constant 500 will depend on them.
 - **Cycle 3 has one seed in four of its six cells.**
-- **t50 is coarse**: evaluations are 1,000 to 7,500 steps apart. Cycles 1 and 2 measure captured
-  from return on 4,096 episodes; cycle 3 from exact regret. The two agree where both exist.
+- **t50 is coarse**: evaluations are 1,000 to 7,500 steps apart. Cycles 1 and 2 take the first
+  crossing of a noisy return curve (4,096 episodes), which biases t50 early; cycle 3 uses exact regret.
 - **Swap-following is not explained by price.** At equal price it is higher at lower `q`, and in
   the `q` 0.9, `r` 0.95 cell it is 0.33 to 0.40 while captured is 0.79 to 0.88.
 - **Nothing here concerns the aim.** These networks are given the goal.

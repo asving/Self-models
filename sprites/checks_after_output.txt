@@ -1,0 +1,31 @@
+[1] control with identity visible (r = 1): share of the gap between random play (0.143) and the told optimum (0.684) closed, by step
+   r1.0_s0: 2k:1.00 4k:1.00 6k:1.00 8k:1.00 10k:1.00 ... 20k:1.00
+   r1.0_s1: 2k:1.00 4k:1.00 6k:1.00 8k:1.00 10k:1.00 ... 20k:1.00
+   r1.0_s2: 2k:1.00 4k:1.00 6k:1.00 8k:1.00 10k:1.00 ... 20k:1.00
+    and the frame-only level is reached early in every cell: first evaluation step at which greedy return >= frame-only - 0.01
+    [500, 1000, 1000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 5000, 6000, 6000, 6000, 6000, 7500]  never: 0
+
+[2] collapse: captured against price x step, all runs with the value loss, whole curves (bins of price x step)
+   price x step |  n   median captured   10th-90th percentile | same, low-price runs only (price <= 0.011)
+       0-  100  | 105   -0.72              -0.93 to 0.01        | -0.77 (n=87)
+     100-  200  |  74   0.10              -0.20 to 0.24        | 0.06 (n=35)
+     200-  300  |  38   0.29              0.09 to 0.38        | 0.29 (n=11)
+     300-  400  |  41   0.39              0.26 to 0.47        | 0.45 (n=10)
+     400-  500  |  40   0.49              0.30 to 0.59        | 0.51 (n=11)
+     500-  650  |  46   0.56              0.40 to 0.73        | 0.65 (n=11)
+     650-  800  |  43   0.65              0.54 to 0.91        | 0.83 (n=14)
+     800- 1000  |  50   0.68              0.60 to 0.93        | 0.79 (n=15)
+    1000- 1300  |  53   0.79              0.66 to 0.95        | 0.91 (n=16)
+    1300- 1700  |  30   0.82              0.73 to 0.98        | -
+    1700- 2300  |  20   0.92              0.85 to 0.96        | -
+
+[3] exponent of t50 against price, bootstrap over runs
+   31 runs: slope -0.85, 95% bootstrap interval -0.94 to -0.76
+
+[4] is the frame-only reference a good local optimum?  search from the cue-steering start and from 6 random starts
+   q=0.7 r=0.95: optimum 0.6725; default start 0.6671; random starts 0.6671 0.6671 0.6671 0.6671 0.6671 0.6671; price with the best of them 0.0054 (was 0.0054)
+   q=0.9 r=0.95: optimum 0.8318; default start 0.8214; random starts 0.8214 0.8214 0.8215 0.8214 0.8215 0.8214; price with the best of them 0.0104 (was 0.0104)
+   q=0.5 r=0.8: optimum 0.4804; default start 0.4703; random starts 0.4703 0.4703 0.4703 0.4703 0.4703 0.4703; price with the best of them 0.0101 (was 0.0101)
+   q=0.7 r=0.0: optimum 0.5780; default start 0.4819; random starts 0.4813 0.4815 0.4811 0.4819 0.4816 0.4818; price with the best of them 0.0960 (was 0.0960)
+
+[5] the frame-only policy at r = 0, step 2: press distribution when some sprite is on the goal: left 0.00 stay 1.00 right 0.00;  when none is: left 0.51 stay 0.00 right 0.49
