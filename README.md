@@ -11,7 +11,10 @@ can move anything. It is graded, it has depth, and it is learnt within an episod
 - `EXAMPLE.md` — a worked example: a driver who does not know whether the wheel is connected, or
   which way they are going.
 - `car.py` — the exact model behind every number in the example (`car_output.txt` is its output).
+- `nets/` — networks trained on the car; `nets/RESULTS.md`.
+- `sprites/` — the sprite game (which sprite is mine?), 53 runs; `sprites/RESULTS.md`.
+- `notes/` — Tessel's note on influence through another agent.
 - `archive/` — all work before 2026-11-24, moved unchanged: the earlier proposal, the numbered
   experiment folders and the notes. Paths inside it are as they were, one level down.
 
-Status, 2026-11-24: theory and one exact toy model. No network has been trained on this setting.
+Status, 2026-11-29: theory, two exactly solved toy worlds, and network experiments on both.

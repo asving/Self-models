@@ -173,9 +173,15 @@ at depth 1 and lane at depth 2.
 
 ## 9. Extensions under way
 
-- **Networks.** `nets/` trains a predictor and a reward-trained network on the car and compares
-  each with an exact reference. The world there gives the wheel a graded gain, so the tag is a
-  posterior over gains.
+- **Networks on the car** (`nets/RESULTS.md`). A network that only reads holds the accumulated
+  tag linearly; a reward-trained one does too once it learns the game, but its policy decides
+  mostly on position.
+- **Networks on the sprite game** (`sprites/RESULTS.md`): which of three sprites is mine? The
+  exact optimum is the pairing `Σ_i τ_i Q_i` to within 0.0005. A trained policy uses the tag,
+  shown by swapping two sprites' pasts with the frame held fixed. The time to learn to use it is
+  inversely proportional to its exact price beyond what the visible frame gives (t50 ≈ 500/price
+  for that recipe, checked by extrapolation over a twentyfold range of price). So a tag that looks
+  unused after a fixed amount of training may only be cheap.
 - **Influence through another agent.** `notes/tessel-consent-through-meaning.md` (Tessel,
   conjecture): a second agent that infers my aim from my actions carries my influence through
   what an action reveals, not through what it does, and consent is the weight it gives my

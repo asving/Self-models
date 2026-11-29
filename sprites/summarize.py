@@ -33,3 +33,22 @@ for x in rows:
     if x['a']['steps'] != 20000:
         price = x['ref']['optimum'] - x['ref']['frame']
         print(f" {x['name']} (price {price:.3f}): " + " ".join(f"{e['step'] // 1000}k:{(e['captured'] if e.get('captured') is not None else (e['ret_greedy'] - x['ref']['frame']) / price):.2f}" for e in x['log'][1:]))
+print("\nTIME TO HALF, every run with the value loss that reached it.  t50 = first evaluation step with captured >= 0.5 on that run's own curve.")
+print("(cycle-3 runs, names c3_*, use the exact-regret measure and finer evaluation steps; the others use greedy return on 4096 episodes)")
+pts = []
+print(f"{'run':26s} N q    r    ent  | price  | t50     price x t50 | evaluation spacing")
+for x in rows:
+    if x['a']['no_value']: continue
+    price = x['ref']['optimum'] - x['ref']['frame']
+    if price < 1e-6: continue
+    cur = [(e['step'], e['captured'] if e.get('captured') is not None else (e['ret_greedy'] - x['ref']['frame']) / price) for e in x['log']]
+    hit = [s for s, c in cur if c >= 0.5]
+    if not hit: continue
+    pts.append((price, hit[0], x['a']['ent'], x['name'].startswith('c3')))
+    print(f"{x['name']:26s} {x['a']['N']} {x['a']['q']:.1f}  {x['a']['r']:.2f} {x['a']['ent']:.2f} | {price:.4f} | {hit[0]:6d}  {price * hit[0]:6.0f}      | {cur[1][0] - cur[0][0]}")
+P = np.array([(p, t) for p, t, e, c in pts]); lp, lt = np.log(P[:, 0]), np.log(P[:, 1]); A = np.c_[lp, np.ones(len(lp))]; sl, ic = np.linalg.lstsq(A, lt, rcond=None)[0]
+print(f"\n{len(pts)} runs.  log-log fit: t50 = {np.exp(ic):.0f} * price^({sl:.2f}).   price x t50: median {np.median(P[:, 0] * P[:, 1]):.0f}, range {np.min(P[:, 0] * P[:, 1]):.0f} to {np.max(P[:, 0] * P[:, 1]):.0f}.")
+c3 = np.array([(p, t) for p, t, e, c in pts if c]); old = np.array([(p, t) for p, t, e, c in pts if not c])
+slo, ico = np.linalg.lstsq(np.c_[np.log(old[:, 0]), np.ones(len(old))], np.log(old[:, 1]), rcond=None)[0]
+print(f"fit on cycles 1-2 only ({len(old)} runs): t50 = {np.exp(ico):.0f} * price^({slo:.2f});  its predictions for the cycle-3 runs against what happened:")
+for p, t in c3: print(f"   price {p:.4f}: fitted line {np.exp(ico) * p ** slo:7.0f}, rule 500/price {500 / p:7.0f}, observed {t:6.0f}  (observed / rule = {t * p / 500:.2f})")

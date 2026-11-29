@@ -1,0 +1,301 @@
+{
+ "args": {
+  "N": 7,
+  "K": 3,
+  "T": 10,
+  "q": 0.9,
+  "r": 0.95,
+  "steps": 120000,
+  "batch": 512,
+  "d": 128,
+  "layers": 4,
+  "lr": 0.0003,
+  "seed": 1,
+  "ent": 0.01,
+  "no_value": false,
+  "evals": 20,
+  "out": "/home/dev/c3/c3_q0.9_r0.95_s1"
+ },
+ "device": "cuda",
+ "ref": {
+  "told": 0.8410466673430269,
+  "optimum": 0.8318404147806634,
+  "frame": 0.8214468073934198,
+  "last": 0.8232826666532811,
+  "cue_only": 0.8184710592867925,
+  "random": 0.14285714285714285
+ },
+ "untrained_probes": {
+  "tag_at_own_token": [
+   -0.0,
+   0.3455,
+   0.4904,
+   0.5898,
+   0.6567
+  ],
+  "tag_beyond_last_step": [
+   -0.0007,
+   -0.0005,
+   -0.0005,
+   -0.0004,
+   -0.0004
+  ],
+  "tag_cross_slot": [
+   0.0002,
+   -1.3248,
+   -1.7253,
+   -1.592,
+   -3.7102
+  ],
+  "tag_at_act_token": [
+   0.0001,
+   0.3114,
+   0.4728,
+   0.5803,
+   0.658
+  ]
+ },
+ "log": [
+  {
+   "step": 0,
+   "sec": 0.0,
+   "ret": 0.1324,
+   "ret_greedy": 0.1061,
+   "regret_net": 0.07293,
+   "regret_frame": 0.01515,
+   "captured": -3.814
+  },
+  {
+   "step": 6000,
+   "sec": 1087.6,
+   "ret": 0.8222,
+   "ret_greedy": 0.8194,
+   "regret_net": 0.00098,
+   "regret_frame": 0.00108,
+   "captured": 0.1
+  },
+  {
+   "step": 12000,
+   "sec": 2187.5,
+   "ret": 0.8209,
+   "ret_greedy": 0.8198,
+   "regret_net": 0.00106,
+   "regret_frame": 0.00124,
+   "captured": 0.143
+  },
+  {
+   "step": 18000,
+   "sec": 3287.5,
+   "ret": 0.8241,
+   "ret_greedy": 0.8217,
+   "regret_net": 0.00077,
+   "regret_frame": 0.0011,
+   "captured": 0.296
+  },
+  {
+   "step": 24000,
+   "sec": 4200.3,
+   "ret": 0.8239,
+   "ret_greedy": 0.8231,
+   "regret_net": 0.00074,
+   "regret_frame": 0.00107,
+   "captured": 0.309
+  },
+  {
+   "step": 30000,
+   "sec": 5024.6,
+   "ret": 0.824,
+   "ret_greedy": 0.8231,
+   "regret_net": 0.00066,
+   "regret_frame": 0.00114,
+   "captured": 0.423
+  },
+  {
+   "step": 36000,
+   "sec": 5848.9,
+   "ret": 0.825,
+   "ret_greedy": 0.8244,
+   "regret_net": 0.0006,
+   "regret_frame": 0.00111,
+   "captured": 0.457
+  },
+  {
+   "step": 42000,
+   "sec": 6599.7,
+   "ret": 0.8259,
+   "ret_greedy": 0.825,
+   "regret_net": 0.00059,
+   "regret_frame": 0.00111,
+   "captured": 0.469
+  },
+  {
+   "step": 48000,
+   "sec": 7286.2,
+   "ret": 0.8257,
+   "ret_greedy": 0.8249,
+   "regret_net": 0.00056,
+   "regret_frame": 0.00107,
+   "captured": 0.479
+  },
+  {
+   "step": 54000,
+   "sec": 7972.6,
+   "ret": 0.8259,
+   "ret_greedy": 0.8245,
+   "regret_net": 0.0005,
+   "regret_frame": 0.00113,
+   "captured": 0.558
+  },
+  {
+   "step": 60000,
+   "sec": 8658.8,
+   "ret": 0.8263,
+   "ret_greedy": 0.8257,
+   "regret_net": 0.0005,
+   "regret_frame": 0.00108,
+   "captured": 0.542
+  },
+  {
+   "step": 66000,
+   "sec": 9345.2,
+   "ret": 0.8266,
+   "ret_greedy": 0.8257,
+   "regret_net": 0.00044,
+   "regret_frame": 0.00109,
+   "captured": 0.59
+  },
+  {
+   "step": 72000,
+   "sec": 10031.4,
+   "ret": 0.8274,
+   "ret_greedy": 0.826,
+   "regret_net": 0.00047,
+   "regret_frame": 0.00113,
+   "captured": 0.586
+  },
+  {
+   "step": 78000,
+   "sec": 10717.9,
+   "ret": 0.827,
+   "ret_greedy": 0.8262,
+   "regret_net": 0.00035,
+   "regret_frame": 0.00108,
+   "captured": 0.682
+  },
+  {
+   "step": 84000,
+   "sec": 11404.4,
+   "ret": 0.827,
+   "ret_greedy": 0.8269,
+   "regret_net": 0.00039,
+   "regret_frame": 0.00107,
+   "captured": 0.634
+  },
+  {
+   "step": 90000,
+   "sec": 12090.8,
+   "ret": 0.8276,
+   "ret_greedy": 0.8272,
+   "regret_net": 0.00031,
+   "regret_frame": 0.00108,
+   "captured": 0.713
+  },
+  {
+   "step": 96000,
+   "sec": 12776.8,
+   "ret": 0.8271,
+   "ret_greedy": 0.8276,
+   "regret_net": 0.00027,
+   "regret_frame": 0.00111,
+   "captured": 0.755
+  },
+  {
+   "step": 102000,
+   "sec": 13463.3,
+   "ret": 0.8279,
+   "ret_greedy": 0.8277,
+   "regret_net": 0.00033,
+   "regret_frame": 0.00106,
+   "captured": 0.685
+  },
+  {
+   "step": 108000,
+   "sec": 14149.5,
+   "ret": 0.8281,
+   "ret_greedy": 0.8282,
+   "regret_net": 0.00034,
+   "regret_frame": 0.0011,
+   "captured": 0.69
+  },
+  {
+   "step": 114000,
+   "sec": 14836.0,
+   "ret": 0.8282,
+   "ret_greedy": 0.8293,
+   "regret_net": 0.00023,
+   "regret_frame": 0.00109,
+   "captured": 0.79
+  },
+  {
+   "step": 120000,
+   "sec": 15520.3,
+   "ret": 0.8283,
+   "ret_greedy": 0.8277,
+   "regret_net": 0.00019,
+   "regret_frame": 0.00108,
+   "captured": 0.822
+  }
+ ],
+ "analysis": {
+  "return_sampled": 0.8290400000000001,
+  "return_greedy": 0.8309,
+  "regret_per_step": {
+   "net": 0.00022635432038916256,
+   "frame": 0.0008982718523744774,
+   "cue": 0.0014718878308714563
+  },
+  "contested": {
+   "n": 1831,
+   "share": 0.009155,
+   "regret_net": 0.01741326134918936,
+   "regret_frame": 0.09803935865526797,
+   "use_index": 0.8223849932513436
+  },
+  "swap_pre_accuracy": 0.9962766007449841,
+  "swap": {
+   "n": 62149,
+   "follows": 0.32676310157846467,
+   "unchanged": 0.6255611514264108
+  },
+  "probes": {
+   "tag_at_own_token": [
+    0.4688,
+    0.9063,
+    0.9541,
+    0.9546,
+    0.9527
+   ],
+   "tag_beyond_last_step": [
+    0.0128,
+    0.097,
+    0.2543,
+    0.2509,
+    0.2372
+   ],
+   "tag_cross_slot": [
+    0.4573,
+    0.2719,
+    -0.1384,
+    -0.2789,
+    0.098
+   ],
+   "tag_at_act_token": [
+    0.2398,
+    0.4667,
+    0.5898,
+    0.5903,
+    0.5829
+   ]
+  }
+ }
+}
