@@ -60,6 +60,16 @@ class Exact:
         return out
 
 @torch.no_grad()
+def captured(net, W, E, dev, rng, B=4096):
+    """Exact regret per decision of the net's greedy press and of the frame-only press, on the net's own
+    greedy states.  1 - net/frame is the share of the tag's price the net captures (low-variance: no return noise)."""
+    r = rollout(net, W, rng, dev, B, greedy=True); rn = rf = 0.0; ar = np.arange(B)
+    for t in range(W.T):
+        S = E.scores(r['cue'], t, r['c'][:, t], r['pos'][:, t]); af = E.table_action(E.frame, r['cue'], t, r['c'][:, t], r['pos'][:, t])
+        rn += float((S.max(1) - S[ar, r['a'][:, t]]).mean()) / W.T; rf += float((S.max(1) - S[ar, af]).mean()) / W.T
+    return rn, rf
+
+@torch.no_grad()
 def net_actions(net, x, W, t): return net(x[:, :act_idx(W, t) + 1])[0][:, -1].argmax(-1).cpu().numpy()
 
 @torch.no_grad()

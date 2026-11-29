@@ -66,3 +66,35 @@ return. Predicted return = max(frame-only, optimum − ε).
    (follows ≤ 0.05); 50,000 steps gives more than 20,000 did (follows ≥ 0.3).
 10. Entropy 0.05 has a finer resolution (one run: regret 0.0002 per decision). At q = 0.7 it gives
     follows ≥ 0.9 at r = 0.5, ≥ 0.6 at r = 0.8, and some use even at r = 0.95 (≥ 0.2).
+
+## Cycle 3, written 2026-11-29 after cycle 2 and before launch
+
+**What cycle 2 showed.** The return formula max(frame-only, optimum − 0.013) held in all 16 new
+cells (q = 0.5 and 0.9), with errors from −0.007 to +0.009. But three things did not fit a fixed
+resolution: the threshold is soft (cells with price 0.010 captured 30 to 45% of it, not 0);
+history-swap following is not a function of price alone (it tracks the cue's reliability more
+closely); and 50,000 steps took the price-0.027 cell from 0.16 to 0.71 swap-following. The
+training curves show why: every cell was still rising at 20,000 steps.
+
+**The hypothesis now, fitted to cycles 1 and 2.** *Using the tag is learnt in a time inversely
+proportional to its price.* Let "captured" be the share of the price the net has (greedy return
+above frame-only, over optimum above frame-only). The step at which captured first reaches 0.5:
+
+| price | 0.113 | 0.096 | 0.082 | 0.071 | 0.057 | 0.043 | 0.032 | 0.027 |
+|---|---|---|---|---|---|---|---|---|
+| t50 (steps, entropy 0.01) | 4k | 7k | 6k | 7.5k | 7.5k | 10k | 12k | 27k |
+| price × t50 | 450 | 670 | 490 | 530 | 430 | 430 | 380 | 730 |
+
+and at entropy 0.05: 4.5k, 6k, 18k for prices 0.096, 0.071, 0.027 (products 430, 430, 490).
+So t50 ≈ 500 / price, at batch 512 and learning rate 3e-4, for either entropy.
+
+**Tests: extrapolation, never observed.** Captured is now measured by exact regret (1 − net regret
+/ frame-only regret on the net's own states), logged 20 times per run. The hypothesis fails if a
+t50 falls outside a factor of two of the prediction.
+
+11. Price 0.010 (q = 0.9, r = 0.95, and q = 0.5, r = 0.8; neither used the tag much at 20k):
+    t50 = 50,000 steps, so between 25k and 100k. Runs of 120,000 steps, 2 seeds each.
+12. Price 0.005 (q = 0.7, r = 0.95; no use at 20k at either entropy): t50 = 100,000, so between
+    50k and 200k; by 150,000 steps captured is between 0.4 and 0.8. One run of 150,000 steps.
+13. Other ring sizes, q = 0.7: N = 5, r = 0 (price 0.102): t50 = 4.9k. N = 5, r = 0.8 (price
+    0.032): t50 = 15.7k. N = 9, r = 0.5 (price 0.062): t50 = 8.1k.

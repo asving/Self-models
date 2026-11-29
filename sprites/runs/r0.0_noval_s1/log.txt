@@ -1,0 +1,14 @@
+exact references: {"told": 0.6842, "optimum": 0.578, "frame": 0.4819, "last": 0.5238, "cue_only": 0.3778, "random": 0.1429}
+{"step": 0, "sec": 0.0, "ret": 0.1346, "ret_greedy": 0.1129}
+{"step": 2000, "sec": 274.2, "ret": 0.4843, "ret_greedy": 0.4942}
+{"step": 4000, "sec": 548.3, "ret": 0.4886, "ret_greedy": 0.5028}
+{"step": 6000, "sec": 822.3, "ret": 0.5074, "ret_greedy": 0.5156}
+{"step": 8000, "sec": 1096.4, "ret": 0.5097, "ret_greedy": 0.518}
+{"step": 10000, "sec": 1370.4, "ret": 0.5168, "ret_greedy": 0.5275}
+{"step": 12000, "sec": 1644.5, "ret": 0.5195, "ret_greedy": 0.5268}
+{"step": 14000, "sec": 1918.6, "ret": 0.524, "ret_greedy": 0.5347}
+{"step": 16000, "sec": 2192.7, "ret": 0.529, "ret_greedy": 0.5349}
+{"step": 18000, "sec": 2466.8, "ret": 0.5328, "ret_greedy": 0.5418}
+{"step": 20000, "sec": 2732.9, "ret": 0.5339, "ret_greedy": 0.5466}
+analysis: {"return_sampled": 0.539255, "return_greedy": 0.5396700000000001, "regret_per_step": {"net": 0.0037770782215986367, "frame": 0.00856736552418794, "cue": 0.01773974196078745}, "contested": {"n": 27599, "share": 0.137995, "regret_net": 0.01919196326095837, "regret_frame": 0.06194917279715037, "use_index": 0.6901982319634591}, "swap_pre_accuracy": 0.9130522177305379, "swap": {"n": 55973, "follows": 0.32385257177567756, "unchanged": 0.6182623765029568}, "probes": {"tag_at_own_token": [0.2493, 0.3711, 0.4774, 0.5278, 0.5306], "tag_beyond_last_step": [0.1223, 0.2325, 0.3329, 0.3861, 0.3901], "tag_cross_slot": [0.2371, -0.0785, -0.0252, -0.364, -0.3719], "tag_at_act_token": [0.1221, 0.2444, 0.4034, 0.4738, 0.4592]}}
+checkpoint reloaded, 56 tensors, md5 1842bc51a0fb435192ee7ddb588982c1

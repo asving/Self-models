@@ -1,0 +1,177 @@
+{
+ "args": {
+  "N": 7,
+  "K": 3,
+  "T": 10,
+  "q": 0.7,
+  "r": 1.0,
+  "steps": 20000,
+  "batch": 512,
+  "d": 128,
+  "layers": 4,
+  "lr": 0.0003,
+  "seed": 1,
+  "ent": 0.01,
+  "no_value": false,
+  "out": "runs/r1.0_s1"
+ },
+ "device": "cuda",
+ "ref": {
+  "told": 0.6842007668571427,
+  "optimum": 0.684200766857142,
+  "frame": 0.6842007668571419,
+  "last": 0.6842007668571419,
+  "cue_only": 0.684200766857142,
+  "random": 0.14285714285714285
+ },
+ "untrained_probes": {
+  "tag_at_own_token": [
+   0.0,
+   0.3758,
+   0.5351,
+   0.643,
+   0.7142
+  ],
+  "tag_beyond_last_step": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "tag_cross_slot": [
+   -0.0004,
+   -1.3526,
+   -1.7555,
+   -1.6801,
+   -4.165
+  ],
+  "tag_at_act_token": [
+   0.0002,
+   0.338,
+   0.5151,
+   0.632,
+   0.7162
+  ]
+ },
+ "log": [
+  {
+   "step": 0,
+   "sec": 0.0,
+   "ret": 0.1345,
+   "ret_greedy": 0.1121
+  },
+  {
+   "step": 2000,
+   "sec": 311.1,
+   "ret": 0.6807,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 4000,
+   "sec": 632.3,
+   "ret": 0.6813,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 6000,
+   "sec": 953.4,
+   "ret": 0.6811,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 8000,
+   "sec": 1274.4,
+   "ret": 0.6805,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 10000,
+   "sec": 1595.5,
+   "ret": 0.6807,
+   "ret_greedy": 0.6832
+  },
+  {
+   "step": 12000,
+   "sec": 1916.6,
+   "ret": 0.6808,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 14000,
+   "sec": 2237.6,
+   "ret": 0.6809,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 16000,
+   "sec": 2558.6,
+   "ret": 0.6814,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 18000,
+   "sec": 2879.6,
+   "ret": 0.6811,
+   "ret_greedy": 0.6833
+  },
+  {
+   "step": 20000,
+   "sec": 3200.6,
+   "ret": 0.6811,
+   "ret_greedy": 0.6833
+  }
+ ],
+ "analysis": {
+  "return_sampled": 0.6835150000000001,
+  "return_greedy": 0.683205,
+  "regret_per_step": {
+   "net": 8.959999773651361e-07,
+   "frame": 0.0,
+   "cue": 0.0
+  },
+  "contested": {
+   "n": 0,
+   "share": 0.0,
+   "regret_net": null,
+   "regret_frame": null,
+   "use_index": null
+  },
+  "swap": {
+   "n": 0,
+   "follows": 0.0,
+   "unchanged": 0.0
+  },
+  "swap_pre_accuracy": 0.0,
+  "probes": {
+   "tag_at_own_token": [
+    0.3282,
+    0.8929,
+    0.9814,
+    0.9779,
+    0.9752
+   ],
+   "tag_beyond_last_step": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tag_cross_slot": [
+    0.3155,
+    -6.2365,
+    -3.8988,
+    -3.5937,
+    -3.3538
+   ],
+   "tag_at_act_token": [
+    0.1665,
+    0.5239,
+    0.7139,
+    0.7371,
+    0.728
+   ]
+  }
+ }
+}
