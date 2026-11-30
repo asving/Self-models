@@ -1,0 +1,10 @@
+N=7, K=3, T=10, q=0.7; 200,000 episodes each.  'identified' = share of episodes where the exact tag's top sprite is the body.
+'against' = share of (sprite, step) pairs where the press differed from that sprite's own goal-ward move, i.e. where evidence can arise.
+who presses                        return | identified after step 1, 2, 3, 5, 10      | mean tag on the body at step 10 | against (mean)
+expert (knows its sprite)          0.6840 | 0.528  0.639  0.743  0.863  0.961      | 0.936                           | 0.318
+random presses                     0.1430 | 0.717  0.848  0.920  0.975  0.998      | 0.998                           | 0.666
+pairing on the exact tag           0.5796 | 0.569  0.676  0.774  0.880  0.968      | 0.954                           | 0.335
+pairing after 1 probing press      0.5629 | 0.809  0.853  0.892  0.942  0.984      | 0.977                           | 0.396
+pairing after 2 probing presses    0.4968 | 0.809  0.921  0.940  0.967  0.991      | 0.987                           | 0.469
+pairing after 3 probing presses    0.4180 | 0.809  0.921  0.966  0.980  0.995      | 0.993                           | 0.543
+chance identification = 0.333; a sprite told its identity reaches return 0.6842
