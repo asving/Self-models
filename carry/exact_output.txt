@@ -1,0 +1,5 @@
+hidden states: 18;  TR rows sum to 1: True;  move law sums to 1: True
+filter calibration at the end (mean predicted -> observed): 0.00->0.01 0.13->0.14 0.25->0.24 0.35->0.36 0.44->0.43 0.55->0.55 0.65->0.67 0.75->0.75 0.86->0.86 0.98->0.98
+default world (N=7, K=3, T=20, q=0.8, g=0.9, p_att=0.8, p_drop=0.1):
+  random presses 0.1432 | told-state optimum 0.4918 | pairing (QMDP) 0.4537 ± 0.0010 | share of steps with the cargo attached under QMDP, by step: 0.16 0.48 0.62 0.66 0.66 0.65 0.64
+  best frame-only policy found 0.4254  ->  price of the tags (QMDP - frame-only) 0.0283   (QMDP is a lower bound on the optimum, the search a lower bound on frame-only play)

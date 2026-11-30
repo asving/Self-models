@@ -182,6 +182,14 @@ at depth 1 and lane at depth 2.
   inversely proportional to its exact price beyond what the visible frame gives (t50 ≈ 500/price
   for that recipe, checked by extrapolation over a twentyfold range of price). So a tag that looks
   unused after a fixed amount of training may only be cheap.
+- **Tags that change and propagate** (`carry/RESULTS.md`). In the carry game a sprite you touch
+  becomes yours and what it touches becomes yours at one remove. The tag is then one number per
+  belief factor: the expected influence of that sprite, `Σ_h b(h) · gain_i(h)`, where `h` is the
+  hidden (body, who-carries-whom) state. A predictor holds each sprite's tag at that sprite's token
+  (R² 0.85 to 0.90), holds the body and link beliefs, and updates the tag in step with the exact
+  filter when something is picked up or dropped. About 60% of the code is shared across sprites.
+  The direction a linear probe finds is not the one the network reads. One level of hierarchy is
+  shown; depth 2 was too rare to decode.
 - **Influence through another agent.** `notes/tessel-consent-through-meaning.md` (Tessel,
   conjecture): a second agent that infers my aim from my actions carries my influence through
   what an action reveals, not through what it does, and consent is the weight it gives my

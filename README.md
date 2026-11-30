@@ -13,6 +13,7 @@ can move anything. It is graded, it has depth, and it is learnt within an episod
 - `car.py` — the exact model behind every number in the example (`car_output.txt` is its output).
 - `nets/` — networks trained on the car; `nets/RESULTS.md`.
 - `sprites/` — the sprite game (which sprite is mine?), 53 runs; `sprites/RESULTS.md`.
+- `carry/` — the carry game (tags that change and propagate), first cycle; `carry/RESULTS.md`.
 - `notes/` — Tessel's note on influence through another agent.
 - `archive/` — all work before 2026-11-24, moved unchanged: the earlier proposal, the numbered
   experiment folders and the notes. Paths inside it are as they were, one level down.
